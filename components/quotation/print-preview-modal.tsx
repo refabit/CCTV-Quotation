@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -34,12 +34,7 @@ const btnStyle: React.CSSProperties = {
 
 export function PrintPreviewModal({ isOpen, onClose, quotationData }: PrintPreviewModalProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-
-  useEffect(() => {
-    if (isOpen && iframeRef.current) {
-      iframeRef.current.srcdoc = generatePrintPreviewHTML(quotationData);
-    }
-  }, [isOpen, quotationData]);
+  const previewHTML = isOpen ? generatePrintPreviewHTML(quotationData) : '';
 
   const handlePrint = () => {
     iframeRef.current?.contentWindow?.print();
@@ -66,6 +61,7 @@ export function PrintPreviewModal({ isOpen, onClose, quotationData }: PrintPrevi
         <div className="flex-1 overflow-hidden" style={{ background: '#0D0D0F' }}>
           <iframe
             ref={iframeRef}
+            srcDoc={previewHTML}
             className="w-full h-full border-0"
             title="Print Preview"
           />
